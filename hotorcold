@@ -1,0 +1,49 @@
+hiddenNumber = 99
+bool = 0
+previous_guess = None  
+previous_distance = None  
+
+def warmorcold(guess, hiddenNumber, prev_guess, prev_distance):
+    current_distance = abs(guess - hiddenNumber)
+
+  
+    if prev_guess is None:
+        if current_distance <= 2:
+            print("cold")
+        elif current_distance <= 15:
+            print("hot")
+        else:
+            print("warm")
+        return current_distance
+
+    # Compare with previous guess
+    if current_distance < prev_distance:
+        print(f"warmer! (distance: {current_distance})")
+    elif current_distance > prev_distance:
+        print(f"colder! (distance: {current_distance})")
+    else:
+        print("same number")
+
+    return current_distance
+
+while bool == 0:
+    print("Guess the number 1-100!")
+    try:
+        guess = int(input("Enter your guess here: "))
+        print("type", type(guess))
+
+        if guess < 0:
+            print("tanga ka ba?!")
+        elif guess > 100:
+            print("suntokin lola mo")
+        elif 0 < guess < 100:
+            if guess != hiddenNumber:
+                previous_distance = warmorcold(guess, hiddenNumber, previous_guess, previous_distance)
+                previous_guess = guess
+            else:
+                print("you have guessed the number")
+                bool = 1
+        else:
+            print("Mali ka")
+    except ValueError:
+        print("Please enter a valid number!")
